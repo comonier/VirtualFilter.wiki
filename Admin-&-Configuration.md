@@ -14,3 +14,15 @@
 
 ### Configuration (`config.yml`)
 You can adjust the loot protection timer, default player settings, and toggle mcMMO compatibility modes within the configuration file.
+
+### 💎 mcMMO & Third-Party Integration
+VirtualFilter v1.6 is designed to be fully compatible with **mcMMO** (Mining, Excavation, Herbalism) and other custom drop plugins.
+
+**How it works:**
+Unlike basic filters that collect items during the `BlockBreakEvent` (which cancels drops before they happen), VirtualFilter listens to the `BlockDropItemEvent`. This ensures:
+*   **Double Drops:** The plugin waits for mcMMO to process the "Double Drop" or "Triple Drop" bonus.
+*   **XP Consistency:** It does not interfere with the experience gain from broken blocks.
+*   **Rare Loot:** Special treasures found via excavation or fishing are captured only after they are safely spawned in the world.
+
+For more details on how mcMMO handles drops, visit the [mcMMO Wiki](https://github.com).
+
